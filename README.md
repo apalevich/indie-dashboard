@@ -44,7 +44,7 @@ You need Node.js 22 or newer and a machine that stays on: a small VPS, a Raspber
 To just try it, your laptop is enough.
 
 ```bash
-git clone https://github.com/<you>/indie-dashboard.git
+git clone https://github.com/apalevich/indie-dashboard.git
 cd indie-dashboard
 npm ci
 cp dashboard.config.example.mjs dashboard.config.mjs
