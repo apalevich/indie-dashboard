@@ -168,6 +168,22 @@ together. Open the folder in Claude Code, Codex, Cursor or similar and ask in pl
 "connect my Stripe and a Google Sheet with expenses", "add Paddle as a revenue source", or
 "show euros and change my goals".
 
+To set everything up in one go, paste this into the agent:
+
+```text
+Read AGENTS.md, then help me set up this dashboard for my business. Interview me one question at a time:
+1. My currency and time zone.
+2. My MRR goals: for each, the monthly revenue and what reaching it means to me (a name, and an optional note).
+3. Where my data lives: subscriptions and payments, expenses, the people I follow up with, and my tasks.
+   For each tool I name, read its page in docs/sources/; if there is none, suggest the json source or an
+   inline source in the config.
+Then write dashboard.config.mjs from the example, with my goals and sources, and remove the example sources
+my real ones replace. Add every key the sources need to .env with an empty value and tell me where to get
+each one and which read-only scope to pick; I will paste the keys myself, so never ask for them in chat.
+When I say the keys are in, run npm run doctor, fix column names in fields from its output, and repeat
+until every source loads. Finish by running npm test and telling me how to open the dashboard.
+```
+
 ## Security
 
 - Only your Telegram account (signed mini app data, valid for an hour) or someone with `DASHBOARD_TOKEN` gets
