@@ -8,14 +8,13 @@ const botTasks = builtinTasks(); // the Telegram bot's own task list, in tasks.j
 export default {
   currency: "USD",
 
-  // The ladder on the PROGRESS tab: MRR goals, lowest first. Leave it empty for no ladder.
+  // The ladder on the PROGRESS tab: your own MRR goals. These are placeholders: give each one the MRR
+  // and the name of what it means to you ("Quit the day job"); note is optional. Any order; [] hides the ladder.
   goals: [
-    { mrr: 500, name: "Ramen profitable" },
-    { mrr: 1000, name: "Pays the rent" },
-    { mrr: 2500, name: "Half-time" },
-    { mrr: 5000, name: "Full-time" },
-    { mrr: 10000, name: "First hire" },
-    { mrr: 25000, name: "Escape velocity" },
+    { mrr: 500, name: "Goal 1", note: "edit me" },
+    { mrr: 1000, name: "Goal 2" },
+    { mrr: 2500, name: "Goal 3" },
+    { mrr: 5000, name: "Goal 4" },
   ],
 
   // MRR and subscribers.

@@ -6,22 +6,22 @@ export const sampleAt = (now) => {
 const day = (n) => new Date(now.getTime() + n * 864e5).toLocaleDateString("sv");
 const ok = (data) => ({ data, stale: [] });
 return {
-  revenue: ok({ mrr: 105.31, subscribers: 5 }),
+  revenue: ok({ mrr: 1247.6, subscribers: 31 }),
   pnl: ok([
-    { title: "New subscriber: Jane Sample", income: true, amount: 15, date: day(-1) },
-    { title: "Renewal: Иван Примеров", income: true, amount: 29.99, date: day(-6) },
+    { title: "Annual plan: Bluefin Analytics", income: true, amount: 588, date: day(-1) },
+    { title: "Renewal: Harbor & Co", income: true, amount: 99, date: day(-6) },
     { title: "FILL server costs", income: false, amount: null, date: null },
-    ...Array.from({ length: 20 }, (_, i) => ({ title: ["Designer", "Data API", "Консультация по LinkedIn", "Domain names and email hosting for the next two years"][i % 4], income: i % 4 === 2, amount: [500, 40, 150, 22.5][i % 4], date: day(-i * 12) }))]),
+    ...Array.from({ length: 20 }, (_, i) => ({ title: ["Contractor: onboarding emails", "AWS and Postmark", "Annual plan: Northwind Logistics", "Domain names and email hosting for the next two years"][i % 4], income: i % 4 === 2, amount: [450, 79, 540, 120][i % 4], date: day(-i * 12) }))]),
   leads: ok([
-    lead("Anna Example", "LinkedIn", day(-2), "Owner of a 12-person design agency in Belgrade", "Asked how suggested posts work. I replied and invited them to sign up. They asked me to come back next month."),
-    lead("Пётр Образцов", "Telegram", day(0), "Руководитель B2B-агентства, ведёт LinkedIn пяти клиентам", "Интересуется командным тарифом. Обещал показать продукт партнёру и вернуться с вопросами."),
-    lead("Maximilian Longname-Hyphenated", "Email", day(3), "Founder of a recruiting company that places senior engineers across Europe and wants its recruiters to comment daily", "Very long note. ".repeat(20)),
-    lead("Sam Test", "Telegram", day(9), "Consultant", "Waiting for a demo"),
-    lead("No Date", "", null, "", ""), lead("Lee Demo", "LinkedIn", day(30), "Head of sales", "Come back next month"),
-    lead("Kim Page Two", "Email", day(40), "Coach", "Sent pricing")]),
-  tasks: ok([["Ship cohort page", 9, 8], ["Fix ads", 9, 8], ["Запустить рекламу", 9, 8], ["Answer Fedor", 9, 8], ["Call the accountant", 8, 9], ["Micro-CRM spec", 9, 3],
-    ["Reply detection", 8, 3], ["Blog post about comments", 6, 2], ["Update LinkedIn banner", 2, 2], ["Very long task name that goes on and on", 10, 10],
-    ["Corner", 0, 0], ["Invoice", 3, 10], ["Reels", 5, 5], ["Написать пост", 5, 5], ["Clean inbox 🔥", 2, 7]].map(([name, i, u], id) => ({ id, name, i, u }))),
+    lead("Anna Example", "LinkedIn", day(-2), "Head of operations at a 40-person logistics company", "Asked about SSO and an invoice instead of a card. I sent the security page. They want a call next week."),
+    lead("Peter Sample", "Email", day(0), "Owner of a B2B marketing agency with 12 clients", "Interested in the team plan. Will show it to his partner and come back with questions."),
+    lead("Maximilian Longname-Hyphenated", "Email", day(3), "Head of RevOps at a recruiting company that places senior engineers across Europe and wants one report for every recruiter", "Very long note. ".repeat(20)),
+    lead("Sam Test", "Telegram", day(9), "Fractional CFO", "Waiting for a demo"),
+    lead("No Date", "", null, "", ""), lead("Lee Demo", "LinkedIn", day(30), "VP of sales", "Trial ends next month"),
+    lead("Kim Page Two", "Email", day(40), "Agency founder", "Sent annual pricing")]),
+  tasks: ok([["Ship SSO for Acme pilot", 9, 8], ["Fix failed-payment emails", 9, 8], ["Win back churned customer", 9, 8], ["Answer Northwind's security review", 9, 8], ["Call the accountant", 8, 9], ["Usage-based pricing spec", 9, 3],
+    ["Onboarding checklist", 8, 3], ["Case study with Bluefin", 6, 2], ["Update LinkedIn banner", 2, 2], ["Very long task name that goes on and on", 10, 10],
+    ["Corner", 0, 0], ["Invoice", 3, 10], ["Changelog post", 5, 5], ["Pricing page test", 5, 5], ["Clean up Stripe coupons 🔥", 2, 7]].map(([name, i, u], id) => ({ id, name, i, u }))),
 };
 };
 export const sample = sampleAt(new Date());

@@ -24,6 +24,20 @@ On a phone held sideways (web page or Telegram mini app):
 
 If a source fails, the dashboard keeps its last good data and says so at the bottom of the page.
 
+### Your goals
+
+The ladder shows the MRR goals you set in `dashboard.config.mjs`. The example has placeholders; replace them:
+
+```js
+goals: [
+  { mrr: 800, name: "Covers my costs" },
+  { mrr: 3000, name: "Quit the day job", note: "by summer" },
+],
+```
+
+`mrr` is in your dashboard's currency, `note` is optional, any order works, and `goals: []` hides the ladder.
+Restart the server after editing.
+
 ## Install
 
 You need Node.js 22 or newer and a machine that stays on: a small VPS, a Raspberry Pi or a home server.
@@ -137,7 +151,7 @@ With nginx, proxy a location to `http://127.0.0.1:4010/` inside a server block t
   point the frame at `https://dash.example.com/png/progress-1.png?width=800&key=YOUR_PNG_TOKEN`.
   Pages are `progress-1`, `pnl-1`, `crm-1` (and `-2`, `-3` when a tab has more). `layout=wide` gives the phone
   layout. Prefer an `Authorization: Bearer` header where the device allows it: a key in the URL lands in proxy logs.
-- **PNG files**: `npm run render` writes every page to `out/`; `npm run sample` draws fake data.
+- **PNG files**: `npm run render` writes every page to `out/`; `npm run sample` draws fake data with the example config.
 
 ### Update
 
