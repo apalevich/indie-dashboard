@@ -1,0 +1,24 @@
+{
+  "name": "indie-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dashboard for indie founders (MRR goals, Eisenhower matrix, P&L, follow-ups) for the web, Telegram, Kindle and e-ink frames, fed by your own tools.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "doctor": "node doctor.mjs",
+    "render": "node render.mjs",
+    "sample": "node render.mjs --sample"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "optionalDependencies": {
+    "pg": "^8.23.1"
+  }
+}

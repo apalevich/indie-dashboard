@@ -1,0 +1,6 @@
+# Copy to /mnt/us/dashboard/config.sh on the Kindle and fill in.
+SSH_HOST=203.0.113.10            # your server's address
+SSH_USER=dashboard               # the account that has the dashboard checked out
+SSH_PORT=22
+SSH_KEY=/mnt/us/ssh/id_dropbear  # private key made with dropbearkey; its public half goes into ~/.ssh/authorized_keys
+REMOTE_DIR=indie-dashboard     # the dashboard folder, relative to that account's home
