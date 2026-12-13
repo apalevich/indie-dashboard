@@ -100,3 +100,29 @@ npm start         # http://127.0.0.1:4010/, token from .env
 ```
 
 If the server runs under PM2 or systemd, restart it after config changes (`pm2 restart indie-dashboard`).
+
+## Working on the project itself
+
+For changes to the code rather than one person's install.
+
+**Decisions to keep** (change only with the owner's say-so):
+- Self-hosted, one person per install: no accounts, no OAuth flows, no stored third-party tokens.
+- The config is JavaScript, so a source can be an inline function; keys stay in `.env`.
+- A source is a plain object with widget methods. Table-like sources share `mapRow`/`tableSource`
+  instead of each parsing columns its own way.
+- One required dependency. `pg` is optional and loaded only when the Postgres source runs.
+- Drawing output is locked by `test/fixtures/*.svg`; a fixture changes only with a deliberate design change.
+- Stripe is pinned to API version `2024-06-20`: later versions removed `charge.invoice`, `invoice.tax` and
+  `subscription.discount`, which `sources/stripe.mjs` reads.
+- `refresh.sh` must work over a bare SSH session where the system `node` is old (it picks the first Node 22+);
+  `test/refresh.test.mjs` runs it that way.
+
+**Known gaps**, in rough order of value:
+- Stripe, Google Sheets, Airtable, Postgres, Todoist and Linear are tested only against stubbed APIs, not
+  real accounts. Todoist's way to clear a due date (`due_string: "no date"`) is not confirmed by its docs.
+- Stripe MRR ignores discounts other than "forever" coupons, several discounts on one subscription, and
+  tiered or metered prices; one currency per dashboard.
+- Numbers like "1.200,50" parse wrong; CSV is comma-separated only.
+- The Kindle fetches pages over SSH only. An HTTPS mode needs `curl` or `wget` on the device (unchecked).
+- Small e-ink frames get the 2480 px layout scaled down; there is no compact layout.
+- The server answers GET and POST only: check headers with `curl -s -D - -o /dev/null URL`, not `curl -I`.
