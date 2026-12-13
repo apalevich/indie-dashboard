@@ -36,10 +36,12 @@ export function checkToken(given, expected) {
 
 export const bearer = (req) => req.headers.authorization?.match(/^Bearer (.+)$/)?.[1];
 
+// The page is never cached, so an update shows on the next open; the fonts (545 KB) never change.
+const FOREVER = "public, max-age=31536000, immutable";
 const FILES = {
-  "/": ["miniapp.html", "text/html; charset=utf-8"],
-  "/fonts/JetBrainsMono-Regular.ttf": ["fonts/JetBrainsMono-Regular.ttf", "font/ttf"],
-  "/fonts/JetBrainsMono-Bold.ttf": ["fonts/JetBrainsMono-Bold.ttf", "font/ttf"],
+  "/": ["miniapp.html", "text/html; charset=utf-8", "no-store"],
+  "/fonts/JetBrainsMono-Regular.ttf": ["fonts/JetBrainsMono-Regular.ttf", "font/ttf", FOREVER],
+  "/fonts/JetBrainsMono-Bold.ttf": ["fonts/JetBrainsMono-Bold.ttf", "font/ttf", FOREVER],
 };
 
 /**
@@ -48,14 +50,14 @@ const FILES = {
  */
 export function startWeb({ port, host = "127.0.0.1", auth, pngAuth, load, config }) {
   return http.createServer(async (req, res) => {
-    const send = (status, type, body) => {
-      res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store" });
+    const send = (status, type, body, cache = "no-store") => {
+      res.writeHead(status, { "Content-Type": type, "Cache-Control": cache });
       res.end(body);
     };
     try {
       const url = new URL(req.url, "http://x");
       const file = req.method === "GET" && FILES[url.pathname];
-      if (file) return send(200, file[1], fs.readFileSync(here(file[0])));
+      if (file) return send(200, file[1], fs.readFileSync(here(file[0])), file[2]);
 
       // GET /png/progress-1.png?layout=wide&width=800: one page as a picture.
       const png = req.method === "GET" && pngAuth && url.pathname.match(/^\/png\/([a-z]+-\d+)\.png$/);

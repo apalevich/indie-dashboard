@@ -41,7 +41,11 @@ await once(server, "listening");
 const base = `http://127.0.0.1:${server.address().port}`;
 const pngWidth = (buf) => buf.readUInt32BE(16); // IHDR width
 try {
-  assert.match(await (await fetch(`${base}/`)).text(), /Dashboard token/);
+  const page = await fetch(`${base}/`);
+  assert.match(await page.text(), /Dashboard token/);
+  assert.equal(page.headers.get("cache-control"), "no-store"); // a new version shows on the next open
+  // Fonts never change: cached, so a slow link only pays for them once.
+  assert.match((await fetch(`${base}/fonts/JetBrainsMono-Bold.ttf`)).headers.get("cache-control"), /max-age=31536000/);
   assert.equal((await fetch(`${base}/pages`, { method: "POST" })).status, 401);
   assert.equal((await fetch(`${base}/pages`, { method: "POST", headers: { Authorization: "Bearer nope" } })).status, 401);
   const pages = await (await fetch(`${base}/pages`, { method: "POST", headers: { Authorization: "Bearer page-token" } })).json();
