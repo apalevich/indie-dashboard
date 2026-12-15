@@ -2,7 +2,7 @@
 
 Shows the three tabs full screen on a jailbroken Kindle with KOReader. Tap a tab to switch (tap again for its
 next page), "Refresh" to fetch, "Close" to leave. The Kindle can sleep with the dashboard open; it refreshes
-when you open it or tap Refresh.
+when you open it, tap Refresh or wake the Kindle (about 10 s later, once Wi-Fi is back).
 
 Tested on a Kindle Scribe (1st gen, 1860x2480). Other models work if KOReader runs on them; the battery hint
 in the header reads `/sys/class/power_supply/bd71827_bat/` and stays empty where that file doesn't exist,

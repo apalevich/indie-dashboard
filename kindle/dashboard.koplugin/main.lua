@@ -15,7 +15,12 @@ local lfs = require("libs/libkoreader-lfs")
 local Screen = Device.screen
 
 local DIR = "/mnt/us/dashboard"
-local PULL_TIMEOUT = 90
+-- Only a backstop: pull.sh ends by itself when the connection dies, and Wi-Fi can stall
+-- for a minute after waking.
+local PULL_TIMEOUT = 300
+-- After waking, Wi-Fi needs 10 to 20 s to come back.
+local WAKE_DELAY = 10
+local WAKE_TRIES = 4
 local BATTERY = "/sys/class/power_supply/bd71827_bat/"
 -- If the picture is upside down on your stand, use DEVICE_ROTATED_CLOCKWISE.
 local ROTATION = Screen.DEVICE_ROTATED_COUNTER_CLOCKWISE
@@ -70,8 +75,14 @@ function View:init()
         self.key_events = { Close = { { Device.input.group.Back } } }
     end
     -- No keep-awake and no timer: the Kindle sleeps as usual and the picture stays on
-    -- screen (KOReader's screensaver is set to "disable"). Refresh happens on open and on tap.
+    -- screen (KOReader's screensaver is set to "disable"). Refresh happens on open, on tap
+    -- and once after waking.
     self.poll = function() self:checkPull() end
+    self.wake_pull = function()
+        self.wake_tries = self.wake_tries - 1
+        self:pull(false)
+    end
+    self.wake_tries = 0
     -- KOReader's "Sleeping" box would cover the dashboard while the Kindle sleeps.
     self.old_sleep_message = G_reader_settings:isTrue("screensaver_show_message")
     G_reader_settings:makeFalse("screensaver_show_message")
@@ -148,6 +159,7 @@ function View:pull(by_hand)
         self.by_hand = true
         UIManager:show(Notification:new{ text = "Refreshing…" })
     end
+    UIManager:unschedule(self.wake_pull)
     if self.waited then return end -- one is already running
     self.waited = 0
     note("refresh start")
@@ -171,18 +183,24 @@ function View:checkPull()
         self:redraw()
     elseif self.by_hand then
         UIManager:show(InfoMessage:new{ text = "Refresh failed. Check Wi-Fi, or see " .. DIR .. "/log.txt", timeout = 5 })
+    elseif status == "fail" and self.wake_tries > 0 then
+        -- Not after a timeout: that download may still be running.
+        UIManager:scheduleIn(WAKE_DELAY, self.wake_pull)
     end
     self.by_hand = nil
 end
 
 function View:onSuspend()
     note("sleep")
+    UIManager:unschedule(self.wake_pull)
 end
 
 function View:onResume()
     note("wake")
     self.battery = batteryText()
     UIManager:setDirty(self, "full")
+    self.wake_tries = WAKE_TRIES
+    UIManager:scheduleIn(WAKE_DELAY, self.wake_pull)
 end
 
 function View:onClose()
@@ -192,6 +210,7 @@ end
 
 function View:onCloseWidget()
     UIManager:unschedule(self.poll)
+    UIManager:unschedule(self.wake_pull)
     note("close")
     G_reader_settings:saveSetting("screensaver_show_message", self.old_sleep_message)
     if self[1] then self[1]:free() end
